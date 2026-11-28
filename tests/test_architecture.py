@@ -169,7 +169,7 @@ def test_configuration_records_shared_training_settings():
     assert config["random_seed"] == 42
     assert config["image_layout"] == "NHWC"
     assert config["batch_size"] == 32
-    assert config["initial_epochs"] == 5
+    assert config["initial_epochs"] == 2
     assert config["optimizer"] == "SGD"
     assert config["learning_rate"] == 0.01
     assert config["loss"] == "categorical_crossentropy"
