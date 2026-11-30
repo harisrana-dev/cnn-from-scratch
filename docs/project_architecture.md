@@ -47,7 +47,8 @@ src/cnn_scratch/
 │   ├── __init__.py        package docstring listing implemented modules
 │   ├── architecture.py    frozen shapes, parameter counts, validation
 │   ├── layers.py          Conv2D, ReLU, MaxPool2D, Flatten, Dense, softmax, CE
-│   └── scratch_cnn.py     assembled model: forward and backward passes
+│   ├── scratch_cnn.py     assembled model: forward and backward passes
+│   └── training.py        mini-batch SGD, metrics, history, checkpoints
 └── utils/
     ├── __init__.py
     └── visualization.py   sample grid and class-distribution figures
@@ -129,11 +130,11 @@ scratch CNN (NumPy)          Keras CNN (TensorFlow)
 
 | File | Phase | Content |
 |---|---|---|
-| `models/scratch_cnn.py` (SGD, metrics) | 4 | parameter updates, training loop, history and checkpoints |
 | `models/keras_cnn.py` | 5 | equivalent Keras model |
 | `utils/metrics.py` | 5 | accuracy, confusion matrix, history export |
 | `utils/reporting.py` | 6 | comparison tables and figures |
 
 Already implemented in earlier phases: `models/architecture.py` (Phase 2),
 `models/layers.py` and the forward/backward half of `models/scratch_cnn.py`
-(Phase 3).
+(Phase 3), `models/training.py` with the SGD updates and training loop
+(Phase 4).

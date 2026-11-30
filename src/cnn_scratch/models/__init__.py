@@ -9,8 +9,11 @@ Implemented:
   dense, stable softmax and categorical cross-entropy layers with manual
   forward and backward passes (pure NumPy, no autograd).
 * ``scratch_cnn.py`` (Phase 3) – the scratch model: layer assembly, forward
-  propagation and backpropagation returning every gradient. Parameter
-  updates, metrics and the training loop belong to Phase 4.
+  propagation and backpropagation returning every gradient.
+* ``training.py`` (Phase 4) – mini-batch SGD training: deterministic
+  validation split, seeded shuffling, epoch metrics, JSON history, best-loss
+  ``.npz`` checkpoint and the ``python -m cnn_scratch.models.training``
+  experiment entry point. Parameter updates live here, not in the layers.
 
 Planned:
 

@@ -63,14 +63,33 @@ cross-entropy loss fuses with the softmax into the single logits gradient
 arbitrary upstream gradients.  `git diff --check` is clean and the full suite
 passes (77 tests).
 
-## Phase 4 — Scratch CNN model and training
+## Phase 4 — Scratch CNN model and training (complete)
 
-- [ ] He/Xavier initialisation with the project seed
-- [ ] Forward and backward passes over a mini-batch
-- [ ] SGD update (learning rate 0.01, batch size 32 as a starting point)
-- [ ] Mini-batch iterator, loss/accuracy history
-- [ ] Determinism check: identical seeds reproduce identical losses
-- [ ] Export history to `results/metrics/`
+- [x] He/Xavier initialisation with the project seed
+- [x] Forward and backward passes over a mini-batch
+- [x] SGD update (learning rate 0.01, batch size 32 as a starting point)
+- [x] Mini-batch iterator, loss/accuracy history
+- [x] Determinism check: identical seeds reproduce identical losses
+- [x] Export history to `results/metrics/`
+
+Delivered in `src/cnn_scratch/models/training.py` with tests in
+`tests/test_training.py` (14 new tests; full suite 91): stratified validation
+split from the training set only, seeded epoch shuffling with the final
+incomplete batch preserved, sample-weighted epoch metrics, forward-only
+evaluation, best-validation-loss `.npz` checkpoint (`allow_pickle=False`)
+and JSON history.  Training is run with
+`python -m cnn_scratch.models.training`; see
+`docs/numpy_training.md` for the walkthrough and measured results.
+
+**Configuration change (Phase 4):** `initial_epochs` reduced from 5 to 2.
+Reason: measured CPU cost of the loop-based convolution (4.3-4.8 s per batch
+of 32; 20-23 min per epoch on 9,000 training samples) would have made the
+configured 5-epoch run take roughly 1 hour 45 minutes.  Original value 5,
+new value 2; batch size 32, learning rate 0.01, seed 42 and the dataset are
+unchanged. The validation split fields (`validation_samples_per_class = 100`,
+`validation_samples_total = 1000`) were added to the configuration because
+Phase 4 needs a validation set for checkpoint selection; it is carved from
+the training set only.
 
 ## Phase 5 — Keras/TensorFlow reference CNN
 

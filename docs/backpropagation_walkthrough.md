@@ -392,8 +392,9 @@ right. The checks below were the plan for Phase 3; items 1 and 2 now run on
 every `pytest` invocation in `tests/test_layers.py` (float64 finite-difference
 gradient checks plus structural assertions such as shapes, pooling tie
 handling, overlapping-window accumulation and gradient conservation).
-Item 3 is exercised by the Phase 4 training smoke tests, item 4 by the Phase 4
-determinism check, and item 5 by Phase 5.
+Item 3 is exercised by the measured training run (both epoch losses decrease;
+`docs/numpy_training.md`), item 4 by the Phase 4 determinism tests, and
+item 5 by Phase 5.
 
 1. **Analytic versus numerical gradients.** For each parameter tensor, perturb a
    handful of entries by $\pm\varepsilon$ and compare
